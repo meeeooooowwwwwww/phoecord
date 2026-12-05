@@ -2334,8 +2334,9 @@ fn name_icons_surface(
     }
 }
 
-/// Translate's chat bar button (2.4.11): registered only when `translate` is on at start and the
-/// element functions (with their layout, to pin and colour) and the click functions are found.
+/// The chat bar (2.4.11, 2.3.15): Translate's button when `translate` is on at start, and the
+/// buttons plugins declare in `MenuKind::ChatBar`; registered when the element functions (with
+/// their layout, to pin and colour) and the click functions are found.
 #[cfg(target_arch = "x86_64")]
 fn chat_bar_surface(
     hooks: &mut crate::hooks::view_wrap::ViewHooks,
@@ -2346,9 +2347,6 @@ fn chat_bar_surface(
     use crate::hooks::chat_bar;
     use phoecord_transport::config::{Config, Paths};
     let config = Config::load(&Paths::resolve().config).unwrap_or_default();
-    if !config.is_enabled("translate") {
-        return;
-    }
     let found = match scan.element_builders() {
         Ok(found) => found,
         Err(e) => return log.log(&format!("chat bar: off ({e})")),
@@ -2391,9 +2389,9 @@ fn chat_bar_surface(
     };
     let translations = phoecord_plugins::translate::shared_translations();
     let shown = translations.clone();
-    let bar = chat_bar::ChatBar::new(
-        move || translations.auto_translate(),
-        move |on| {
+    let translate = config.is_enabled("translate").then(|| chat_bar::Translate {
+        on: Box::new(move || translations.auto_translate()),
+        flip: Box::new(move |on| {
             shown.expect_auto_translate(on);
             // The plugin keeps the switch in its kv store: never on the UI thread.
             std::thread::spawn(|| {
@@ -2411,14 +2409,30 @@ fn chat_bar_surface(
                     }
                 }
             });
-        },
-    );
+        }),
+    });
+    let with_translate = translate.is_some();
+    // The states the loader can read: the built-in plugins' own, in this process.
+    let silent = phoecord_plugins::silent_message_toggle::shared_armed();
+    let states: chat_bar::States = Box::new(move |plugin, entry| {
+        (plugin == "silent_message_toggle"
+            && entry == phoecord_plugins::silent_message_toggle::BUTTON)
+            .then(|| silent.load(std::sync::atomic::Ordering::Relaxed))
+    });
+    let bar = chat_bar::ChatBar::new(translate, Some(std::sync::Arc::new(LazyMenu)), states);
     if !bar.route() {
         return log.log("chat bar: off, clicks not routed");
     }
+    if !bar.start() {
+        log.log("chat bar: no thread for the plugin buttons; Translate's button only");
+    }
     let lang = crate::ui::settings::language(&config);
     let label = phoecord_i18n::Localizer::new(&lang).t("phoenix-translate-button");
-    log.log("chat bar: translate button on");
+    log.log(if with_translate {
+        "chat bar: on (translate button, plugin buttons)"
+    } else {
+        "chat bar: on (plugin buttons)"
+    });
     // SAFETY: the builders are the client's own, and `add` puts the hook on `ComposerView`'s
     // render only.
     unsafe {
@@ -2974,6 +2988,37 @@ fn ipc_click(click: phoecord_transport::menu::MenuClick) -> ipc::Click {
             menu,
             ..ipc::Click::default()
         },
+    }
+}
+
+/// The menu's entries and clicks through the engine of an in-process launch once it runs, else
+/// through the proxy: asked anew on each call, as the chat bar is set up before the transport.
+#[cfg(target_arch = "x86_64")]
+struct LazyMenu;
+
+#[cfg(target_arch = "x86_64")]
+impl LazyMenu {
+    fn sink() -> Option<Box<dyn crate::hooks::context_menu::MenuSink>> {
+        match crate::start::running() {
+            Some(t) => Some(Box::new(InProcessMenu(t))),
+            None => pipe::current_pipe_name().ok().map(|name| {
+                Box::new(IpcMenu(name)) as Box<dyn crate::hooks::context_menu::MenuSink>
+            }),
+        }
+    }
+}
+
+#[cfg(target_arch = "x86_64")]
+impl crate::hooks::context_menu::MenuSink for LazyMenu {
+    fn items(&self) -> Vec<crate::hooks::context_menu::Item> {
+        LazyMenu::sink().map(|s| s.items()).unwrap_or_default()
+    }
+
+    fn click(&self, plugin: &str, entry: &str, click: phoecord_transport::menu::MenuClick) {
+        match LazyMenu::sink() {
+            Some(s) => s.click(plugin, entry, click),
+            None => Logger::from_env().log("chat bar: a click with no engine and no proxy"),
+        }
     }
 }
 
