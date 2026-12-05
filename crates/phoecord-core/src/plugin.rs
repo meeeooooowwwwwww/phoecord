@@ -163,23 +163,29 @@ pub enum MenuKind {
     Channel,
     /// A server's menu (its icon): [`UiEvent::ServerMenuAction`].
     Server,
+    /// Not a menu: a button over the chat input, left of the client's own (task 2.3.15):
+    /// [`UiEvent::ChatBarAction`]. The label is the button's text.
+    ChatBar,
 }
 
 impl MenuKind {
-    pub const ALL: [MenuKind; 4] = [
+    pub const ALL: [MenuKind; 5] = [
         MenuKind::Message,
         MenuKind::User,
         MenuKind::Channel,
         MenuKind::Server,
+        MenuKind::ChatBar,
     ];
 
-    /// The stable name: `message`, `user`, `channel`, `server` (`kind` in `plugin.toml`).
+    /// The stable name: `message`, `user`, `channel`, `server`, `chat_bar` (`kind` in
+    /// `plugin.toml`).
     pub fn name(self) -> &'static str {
         match self {
             MenuKind::Message => "message",
             MenuKind::User => "user",
             MenuKind::Channel => "channel",
             MenuKind::Server => "server",
+            MenuKind::ChatBar => "chat_bar",
         }
     }
 
@@ -410,6 +416,9 @@ pub enum UiEvent<'a> {
     /// A click on one of this plugin's [`MenuKind::Server`] entries (task 2.3.11): a server's menu
     /// from its icon. Val form: `{"entry", "guild_id"}`.
     ServerMenuAction { entry: &'a str, guild_id: u64 },
+    /// A click on one of this plugin's [`MenuKind::ChatBar`] buttons (task 2.3.15), over the chat
+    /// input. Delivered to the declaring plugin only. Val form: `{"entry"}`.
+    ChatBarAction { entry: &'a str },
     /// What the user typed in a field of one of this plugin's modals (task 2.3.12): sent for each
     /// non-empty field just before the [`UiEvent::ModalAction`] or [`UiEvent::ModalClosed`] it
     /// belongs to. Val form: `{"modal", "field", "value"}`.
@@ -438,6 +447,7 @@ impl<'a> UiEvent<'a> {
             UiEvent::UserMenuAction { .. } => "user_menu_action",
             UiEvent::ChannelMenuAction { .. } => "channel_menu_action",
             UiEvent::ServerMenuAction { .. } => "server_menu_action",
+            UiEvent::ChatBarAction { .. } => "chat_bar_action",
             UiEvent::ModalField { .. } => "modal_field",
             UiEvent::ModalAction { .. } => "modal_action",
             UiEvent::ModalClosed { .. } => "modal_closed",
@@ -452,6 +462,7 @@ impl<'a> UiEvent<'a> {
             UiEvent::UserMenuAction { entry, .. } => Some((entry, MenuKind::User)),
             UiEvent::ChannelMenuAction { entry, .. } => Some((entry, MenuKind::Channel)),
             UiEvent::ServerMenuAction { entry, .. } => Some((entry, MenuKind::Server)),
+            UiEvent::ChatBarAction { entry } => Some((entry, MenuKind::ChatBar)),
             UiEvent::ModalField { .. }
             | UiEvent::ModalAction { .. }
             | UiEvent::ModalClosed { .. } => None,
@@ -503,6 +514,7 @@ impl<'a> UiEvent<'a> {
                 put("entry", Val::Str(entry.into()));
                 put("guild_id", id(guild_id));
             }
+            UiEvent::ChatBarAction { entry } => put("entry", Val::Str(entry.into())),
             UiEvent::ModalField {
                 modal,
                 field,
@@ -551,6 +563,7 @@ impl<'a> UiEvent<'a> {
                 entry: entry()?,
                 guild_id: id("guild_id")?,
             }),
+            "chat_bar_action" => Some(UiEvent::ChatBarAction { entry: entry()? }),
             "modal_field" => Some(UiEvent::ModalField {
                 modal: text("modal")?,
                 field: text("field")?,
@@ -986,6 +999,7 @@ mod tests {
                 entry: "e",
                 guild_id: 10,
             },
+            UiEvent::ChatBarAction { entry: "e" },
         ];
         for ev in events {
             let val = ev.to_val();
@@ -1000,6 +1014,8 @@ mod tests {
         assert_eq!(user.str_at(&["guild_id"]), Some("10"));
         assert_eq!(user.get("channel_id"), None, "absent, not null");
         assert_eq!(events[2].menu_entry(), Some(("e", MenuKind::Channel)));
+        assert_eq!(events[4].menu_entry(), Some(("e", MenuKind::ChatBar)));
+        assert_eq!(MenuKind::from_name("chat_bar"), Some(MenuKind::ChatBar));
         assert_eq!(
             MenuEntry::new("a", "b").in_menu(MenuKind::User).menu,
             MenuKind::User

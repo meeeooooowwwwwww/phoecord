@@ -47,7 +47,8 @@ pub struct Item {
     pub plugin: String,
     pub entry: String,
     pub label: String,
-    /// The menu it goes in (`message`, `user`, `channel`, `server`).
+    /// The menu it goes in (`message`, `user`, `channel`, `server`; `chat_bar` is the chat bar's,
+    /// `hooks::chat_bar`).
     pub menu: String,
 }
 
@@ -118,7 +119,7 @@ struct State {
     /// The slots to show, in order; written by [`refresh`], read on every menu frame.
     shown: RwLock<Vec<Arc<Slot>>>,
     /// The ids of the last menu of each kind built ([`kind_index`]).
-    current: Mutex<[Option<MenuClick>; 4]>,
+    current: Mutex<[Option<MenuClick>; MenuKind::ALL.len()]>,
     vtable: usize,
     /// The message menu's helper index, with what hiding needs.
     hide: Option<(usize, HideDeleted)>,
@@ -269,7 +270,7 @@ pub unsafe fn prepare(
         menus,
         slots: Mutex::new(Vec::new()),
         shown: RwLock::new(Vec::new()),
-        current: Mutex::new([None; 4]),
+        current: Mutex::new([None; MenuKind::ALL.len()]),
         vtable: vtable.as_ptr() as usize,
         hide,
     };
