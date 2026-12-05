@@ -118,6 +118,8 @@ pub struct Rec {
     pub modals: Vec<phoecord_core::Modal>,
     /// Every `close_modal` id, in order.
     pub closed_modals: Vec<String>,
+    /// What `guild_emojis` answers, by guild.
+    pub emojis: HashMap<u64, Vec<u64>>,
 }
 
 impl Rec {
@@ -196,8 +198,8 @@ impl Host for Rec {
     fn cancel_schedule(&mut self, tag: &str) {
         self.cancelled.push(tag.to_string());
     }
-    fn guild_emojis(&self, _: u64) -> Vec<u64> {
-        Vec::new()
+    fn guild_emojis(&self, guild: u64) -> Vec<u64> {
+        self.emojis.get(&guild).cloned().unwrap_or_default()
     }
     fn channel_guild(&self, _: u64) -> Option<u64> {
         None

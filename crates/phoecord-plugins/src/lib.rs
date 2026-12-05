@@ -22,6 +22,7 @@ pub mod custom_idle;
 pub mod custom_rpc;
 pub mod dearrow;
 pub mod experiments;
+pub mod expression_manager;
 pub mod fake_deafen;
 pub mod fake_nitro;
 pub mod fake_nitro_view;
@@ -435,6 +436,16 @@ pub const I18N: &[(&str, &str, &str)] = &[
         "ru",
         include_str!("../i18n/ru/clear_urls.ftl"),
     ),
+    (
+        "expression_manager",
+        "en",
+        include_str!("../i18n/en/expression_manager.ftl"),
+    ),
+    (
+        "expression_manager",
+        "ru",
+        include_str!("../i18n/ru/expression_manager.ftl"),
+    ),
     ("dearrow", "en", include_str!("../i18n/en/dearrow.ftl")),
     ("dearrow", "ru", include_str!("../i18n/ru/dearrow.ftl")),
     (
@@ -795,6 +806,7 @@ pub fn builtin() -> Vec<Box<dyn Plugin>> {
         Box::new(message_latency),
         Box::new(show_hidden_things),
         Box::new(experiments),
+        Box::new(expression_manager::ExpressionManager::new()),
         Box::new(fake_deafen),
         Box::new(follow_user),
         Box::new(anti_rickroll),
