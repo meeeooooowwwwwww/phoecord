@@ -658,7 +658,9 @@ pub fn register_strings(strings: &phoecord_i18n::PluginStrings) {
 
 /// Every built-in plugin, in default run order.
 pub fn builtin() -> Vec<Box<dyn Plugin>> {
-    let silent = silent_message_toggle::SilentMessageToggle::new();
+    let silent = silent_message_toggle::SilentMessageToggle::with_armed(
+        silent_message_toggle::shared_armed(),
+    );
     let silent_command = silent.command();
     // Stage 1.2.16 / 1.2.18 data parts (off by default); the ones with a `/phoecord` command
     // share their state with it.
