@@ -2406,6 +2406,20 @@ fn typing_surface(
     }
 }
 
+/// Plugin keys in the chat (2.3.15): the channel tracker on the typing indicator and the key hook,
+/// installed from the first draw of the chat input. Always registered: a key no running plugin
+/// declares is never taken.
+#[cfg(target_arch = "x86_64")]
+fn shortcut_surface(hooks: &mut crate::hooks::view_wrap::ViewHooks, log: &Logger) {
+    use crate::hooks::{shortcut, typing};
+    typing::track(hooks, crate::hooks::detour::ProcessMemory);
+    let keys = shortcut::Shortcuts::new(std::sync::Arc::new(LazyMenu), typing::shown_channel);
+    if !keys.start() {
+        return log.log("shortcuts: off, no thread for the keys");
+    }
+    shortcut::add(hooks, keys, |line: &str| Logger::from_env().log(line));
+}
+
 /// The chat bar (2.4.11, 2.3.15): Translate's button when `translate` is on at start, and the
 /// buttons plugins declare in `MenuKind::ChatBar`; registered when the element functions (with
 /// their layout, to pin and colour) and the click functions are found.
@@ -2491,7 +2505,18 @@ fn chat_bar_surface(
             && entry == phoecord_plugins::silent_message_toggle::BUTTON)
             .then(|| silent.load(std::sync::atomic::Ordering::Relaxed))
     });
-    let bar = chat_bar::ChatBar::new(translate, Some(std::sync::Arc::new(LazyMenu)), states);
+    // QuickReply's button shows the message picked ("↩ name") and is hidden while none is.
+    let reply = phoecord_plugins::quick_reply::shared_reply();
+    let texts: chat_bar::Texts = Box::new(move |plugin, entry| {
+        (plugin == "quick_reply" && entry == phoecord_plugins::quick_reply::CANCEL)
+            .then(|| reply.label())
+    });
+    let bar = chat_bar::ChatBar::with_texts(
+        translate,
+        Some(std::sync::Arc::new(LazyMenu)),
+        states,
+        texts,
+    );
     if !bar.route() {
         return log.log("chat bar: off, clicks not routed");
     }
@@ -2928,6 +2953,7 @@ fn install_view_wraps(
         name_icons_surface(&mut hooks, &scan, base, log);
         chat_bar_surface(&mut hooks, &scan, base, log);
         typing_surface(&mut hooks, &scan, base, log);
+        shortcut_surface(&mut hooks, log);
         account_surface(&mut hooks, &scan, find_settings_page(text, v), base, log);
         toolbox_surface(&mut hooks, &scan, find_settings_page(text, v), base, log);
         if hooks.is_empty() {
