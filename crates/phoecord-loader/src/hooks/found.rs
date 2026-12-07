@@ -472,10 +472,12 @@ pub enum View {
     /// `nav::overlays::LayerHost`, which draws the window's layer stack: modals and their scrim,
     /// settings, overlays (2.3.12).
     LayerHost,
+    /// `chat::typing::TypingIndicator`, the "… is typing" line under the chat input (2.3.15).
+    Typing,
 }
 
 impl View {
-    pub const ALL: [View; 19] = [
+    pub const ALL: [View; 20] = [
         View::Composer,
         View::AccountPanel,
         View::MediaViewer,
@@ -495,6 +497,7 @@ impl View {
         View::App,
         View::MessageRow,
         View::LayerHost,
+        View::Typing,
     ];
 
     /// The name of the signature that finds this view's render function.
@@ -519,6 +522,7 @@ impl View {
             View::App => "app_render",
             View::MessageRow => "message_row_render",
             View::LayerHost => "layer_host_render",
+            View::Typing => "typing_render",
         }
     }
 }

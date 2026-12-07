@@ -99,6 +99,9 @@ pub mod switch;
 /// The live theme palette (task 2.3.1): [`theme::write_theme`] writes a loaded theme into it.
 pub mod theme;
 pub mod toolbox;
+/// TypingTweaks' typing line, drawn with the UI kit (task 2.3.15).
+#[cfg(feature = "dll")]
+pub mod typing;
 pub mod view_wrap;
 #[cfg(windows)]
 pub mod volume;
