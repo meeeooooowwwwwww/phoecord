@@ -59,6 +59,7 @@ pub mod picture_overrides;
 pub mod platform_indicators;
 pub mod presence;
 pub mod quest_master;
+pub mod quick_reply;
 pub mod read_all_notifications;
 pub mod relationship_notifier;
 pub mod reply_timestamp;
@@ -448,6 +449,16 @@ pub const I18N: &[(&str, &str, &str)] = &[
         include_str!("../i18n/ru/expression_manager.ftl"),
     ),
     (
+        "quick_reply",
+        "en",
+        include_str!("../i18n/en/quick_reply.ftl"),
+    ),
+    (
+        "quick_reply",
+        "ru",
+        include_str!("../i18n/ru/quick_reply.ftl"),
+    ),
+    (
         "typing_tweaks",
         "en",
         include_str!("../i18n/en/typing_tweaks.ftl"),
@@ -785,6 +796,8 @@ pub fn builtin() -> Vec<Box<dyn Plugin>> {
         Box::new(fake_profile_themes::FakeProfileThemes::new()),
         // After fake_profile_themes: with both on, it removes the fake colours of everyone else too.
         Box::new(no_profile_themes::NoProfileThemes::new()),
+        // Before no_reply_mention, which then sees QuickReply's reply and may still decide.
+        Box::new(quick_reply::QuickReply::new()),
         Box::new(no_reply_mention::NoReplyMention::new()),
         Box::new(text_replace::TextReplace::new()),
         Box::new(send_timestamps::SendTimestamps::new()),

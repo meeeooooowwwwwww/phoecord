@@ -48,6 +48,7 @@ pub const KNOWN: &[&str] = &[
     "silent_delete",
     "silent_message_toggle",
     "typing_tweaks",
+    "quick_reply",
     "translate",
     "valid_reply",
     "valid_user",
@@ -1201,6 +1202,12 @@ pub fn specs(id: &str) -> Vec<SettingSpec> {
             vec![Val::Int(0), Val::Int(1)],
             Val::Int(0),
             "setting-permissions-sort-order",
+        )],
+        "quick_reply" => vec![SettingSpec::new(
+            "shouldMention",
+            SettingKind::Bool,
+            Val::Bool(true),
+            "setting-should-mention",
         )],
         "typing_tweaks" => vec![
             SettingSpec::new(
