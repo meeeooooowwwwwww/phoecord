@@ -1812,6 +1812,7 @@ pub const OBSERVER_PLUGINS: &[&str] = &[
     "better_activities",
     "streamer_mode_on_stream",
     "spotify_controls",
+    "mention_avatars",
 ];
 
 /// Observer plugins that declare fetch hosts but reach them only on a click, which on a proxy
