@@ -836,6 +836,12 @@ pub const LOCATORS: &[Locator] = &[
     },
     #[cfg(desktop_locators)]
     Locator {
+        name: "muted badge",
+        families: DESKTOP,
+        run: |ix| muted_media::muted_patch(ix).map(|patch| format!("test {:#x}", patch.site)),
+    },
+    #[cfg(desktop_locators)]
+    Locator {
         name: "streamer mode",
         families: DESKTOP,
         run: |ix| {
