@@ -174,6 +174,7 @@ plugin-desc-hide_media = Hide a message's attachments and embeds from its menu
 plugin-desc-mute_mass_mentions = Mute @everyone, @here and role mentions in every server at once, with servers to leave out
 plugin-desc-open_links_with = Open links in the browser you choose instead of the system default (Windows)
 plugin-desc-plain_call_tiles = Paint the coloured tiles of a call, and its background, black or in your colour
+plugin-desc-platform_spoofer = Shows others another device than yours, for example a phone icon while you are on a PC. This gives Discord false information about your client: use it at your own risk, nobody promises it is safe for your account. Off by default
 plugin-desc-hide_messages = Hide single messages for yourself from their menu, and bring them back from the settings
 plugin-desc-grammar_check = Check spelling and grammar with LanguageTool from the message box or a message's menu; the text is sent only when you click
 plugin-desc-hide_channels = Hide single channels from your channel list from their menu, and bring them back from the settings

@@ -17,6 +17,7 @@ pub const KNOWN: &[&str] = &[
     "view_raw",
     "user_voice_show",
     "platform_indicators",
+    "platform_spoofer",
     "view_icons",
     "show_connections",
     "expression_manager",
@@ -812,6 +813,12 @@ pub fn specs(id: &str) -> Vec<SettingSpec> {
             SettingKind::Bool,
             Val::Bool(true),
             "setting-sort-by-affinity",
+        )],
+        "platform_spoofer" => vec![SettingSpec::choice(
+            crate::platform_spoofer::PLATFORM,
+            crate::platform_spoofer::options(),
+            Val::Str(crate::platform_spoofer::DEFAULT.into()),
+            "setting-platform",
         )],
         "platform_indicators" => vec![
             SettingSpec::new(

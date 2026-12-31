@@ -174,6 +174,7 @@ plugin-desc-hide_media = Mesajın eklerini ve gömülü içeriklerini menüsünd
 plugin-desc-mute_mass_mentions = @everyone, @here ve rol bahsetmelerini seçtiklerin dışında tüm sunucularda tek seferde susturur
 plugin-desc-open_links_with = Bağlantıları sistemin varsayılanı yerine seçtiğin tarayıcıda aç (Windows)
 plugin-desc-plain_call_tiles = Aramadaki renkli karoları ve arka planı siyaha veya seçtiğin renge boyar
+plugin-desc-platform_spoofer = Başkalarına bulunduğun cihazdan farklı bir cihaz gösterir; örneğin bilgisayardayken telefon simgesi. Bu, Discord'a istemcin hakkında yanlış bilgi verir: kullanımı kendi sorumluluğundadır, hesabın için güvenli olduğunu kimse vaat etmez. Varsayılan olarak kapalıdır
 plugin-desc-hide_messages = Tek tek mesajları menülerinden yalnızca senin için gizler, ayarlardan geri getirilir
 plugin-desc-grammar_check = Yazım ve dil bilgisini mesaj kutusundan ya da mesaj menüsünden LanguageTool ile denetler; metin yalnızca tıkladığında gönderilir
 plugin-desc-hide_channels = Tek tek kanalları menülerinden kanal listenden gizler, ayarlardan geri getirilir

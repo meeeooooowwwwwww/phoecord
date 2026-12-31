@@ -174,6 +174,7 @@ plugin-desc-hide_media = Sembunyikan lampiran dan embed pesan dari menunya
 plugin-desc-mute_mass_mentions = Bisukan @everyone, @here dan sebutan peran di semua server sekaligus, kecuali server pilihanmu
 plugin-desc-open_links_with = Buka tautan di browser pilihanmu, bukan bawaan sistem (Windows)
 plugin-desc-plain_call_tiles = Cat ubin panggilan dan latarnya menjadi hitam atau warna pilihanmu
+plugin-desc-platform_spoofer = Menampilkan perangkat lain kepada orang lain, bukan perangkat yang sedang kamu pakai, misalnya ikon ponsel saat kamu di PC. Ini memberi Discord informasi palsu tentang klien kamu: gunakan dengan risiko sendiri, tidak ada yang menjanjikan ini aman untuk akunmu. Nonaktif secara bawaan
 plugin-desc-hide_messages = Sembunyikan pesan tertentu hanya untukmu dari menunya, dan kembalikan dari pengaturan
 plugin-desc-grammar_check = Memeriksa ejaan dan tata bahasa dengan LanguageTool dari kotak pesan atau menu pesan; teks dikirim hanya saat kamu mengklik
 plugin-desc-hide_channels = Sembunyikan kanal tertentu dari daftar kanalmu lewat menunya, dan kembalikan dari pengaturan

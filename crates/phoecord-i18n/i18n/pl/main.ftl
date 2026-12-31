@@ -179,6 +179,7 @@ plugin-desc-hide_media = Ukryj załączniki i osadzenia wiadomości z jej menu
 plugin-desc-mute_mass_mentions = Wycisza @everyone, @here i wzmianki ról na wszystkich serwerach naraz, poza wybranymi
 plugin-desc-open_links_with = Otwieraj linki w wybranej przeglądarce zamiast domyślnej (Windows)
 plugin-desc-plain_call_tiles = Maluje kolorowe kafelki rozmowy i jej tło na czarno lub w Twoim kolorze
+plugin-desc-platform_spoofer = Pokazuje innym inne urządzenie niż to, na którym jesteś, na przykład ikonę telefonu, gdy siedzisz przy komputerze. Przekazuje to Discordowi fałszywe informacje o Twoim kliencie: używasz tego na własne ryzyko, nikt nie obiecuje, że jest to bezpieczne dla konta. Domyślnie wyłączona
 plugin-desc-hide_messages = Ukrywa pojedyncze wiadomości tylko dla ciebie z ich menu, przywrócisz je w ustawieniach
 plugin-desc-grammar_check = Sprawdza pisownię i gramatykę przez LanguageTool z pola wiadomości lub menu wiadomości; tekst jest wysyłany tylko po kliknięciu
 plugin-desc-hide_channels = Ukrywa pojedyncze kanały z twojej listy przez ich menu, przywrócisz je w ustawieniach

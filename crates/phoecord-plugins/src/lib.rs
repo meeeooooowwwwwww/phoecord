@@ -156,6 +156,7 @@ pub mod pin_dms;
 pub mod plain_call_tiles;
 pub mod plain_folder_icon;
 pub mod platform_indicators;
+pub mod platform_spoofer;
 pub mod presence;
 pub mod preview_message;
 pub mod quest_master;
@@ -1761,6 +1762,41 @@ pub const I18N: &[(&str, &str, &str)] = &[
         "open_links_with",
         "ar",
         include_str!("../i18n/ar/open_links_with.ftl"),
+    ),
+    (
+        "platform_spoofer",
+        "en",
+        include_str!("../i18n/en/platform_spoofer.ftl"),
+    ),
+    (
+        "platform_spoofer",
+        "ru",
+        include_str!("../i18n/ru/platform_spoofer.ftl"),
+    ),
+    (
+        "platform_spoofer",
+        "pl",
+        include_str!("../i18n/pl/platform_spoofer.ftl"),
+    ),
+    (
+        "platform_spoofer",
+        "es",
+        include_str!("../i18n/es/platform_spoofer.ftl"),
+    ),
+    (
+        "platform_spoofer",
+        "tr",
+        include_str!("../i18n/tr/platform_spoofer.ftl"),
+    ),
+    (
+        "platform_spoofer",
+        "id",
+        include_str!("../i18n/id/platform_spoofer.ftl"),
+    ),
+    (
+        "platform_spoofer",
+        "ar",
+        include_str!("../i18n/ar/platform_spoofer.ftl"),
     ),
     (
         "plain_call_tiles",
@@ -6205,6 +6241,7 @@ fn build(observer: bool) -> Vec<Box<dyn Plugin>> {
         Box::new(oneko::Oneko::new()),
         Box::new(open_links_with::OpenLinksWith::new()),
         Box::new(plain_call_tiles::PlainCallTiles::new()),
+        Box::new(platform_spoofer::PlatformSpoofer::new()),
         Box::new(always_expand_roles::AlwaysExpandRoles::new()),
         Box::new(better_role_context::BetterRoleContext::new()),
         Box::new(better_role_dot::BetterRoleDot::new()),
