@@ -6,6 +6,7 @@ All notable changes to the project ([Keep a Changelog](https://keepachangelog.co
 
 ### Added
 
+- PlatformSpoofer (`platform_spoofer`, off by default, takes hold at the next connect): others see you on another device, for example the phone icon while you are on a PC (#1506). `platform` is `mobile` (default), `web` or `desktop`. It gives Discord false information about your client, at your own risk: only `os`, `browser` and `device` of the identify change, and nothing is sent differently while it is off. Not seen live yet.
 - macOS: the server and channel lists' widths can be hooked with `PHOECORD_MAC_TRY=sidebar_widths` (#1657), found in Stable 2.0.102170 and Canary 2.0.102275; CollapsibleUI needs them to hide the two lists. BetterFolders gets no second server column on a Mac yet.
 - macOS: ImageZoom's wheel and lens can be tried in Discord's image viewer, with the same `PHOECORD_MAC_TRY=image_zoom` (#1657): the wheel or two fingers on the trackpad zoom the picture, and holding the left button shows the lens. The lens needs Screen Recording to be allowed for Discord already; PhoeCord never asks for it. Not tried live.
 - macOS: GameActivityToggle's controller button beside mute can be tried with `PHOECORD_MAC_TRY=panel_buttons` (#1657). The slash over it comes and goes at once, without its animation. Not tried live.
