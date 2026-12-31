@@ -118,12 +118,17 @@ impl Plugin for PlatformSpoofer {
     }
 
     fn on_event(&self, host: &mut dyn Host, event: Event<'_>) -> Verdict {
-        match event {
-            Event::Send {
-                op: IDENTIFY,
-                payload,
-            } if spoof(payload, &chosen(host)) => Verdict::Changed,
-            _ => Verdict::Pass,
+        let Event::Send {
+            op: IDENTIFY,
+            payload,
+        } = event
+        else {
+            return Verdict::Pass;
+        };
+        if spoof(payload, &chosen(host)) {
+            Verdict::Changed
+        } else {
+            Verdict::Pass
         }
     }
 }
@@ -230,7 +235,11 @@ mod tests {
         chain.set_enabled(Vec::<String>::new());
         let mut f = j(IDENTIFY_FRAME);
         assert_eq!(chain.send(&mut host, 2, &mut f), Outcome::Untouched);
-        assert_eq!(f, j(IDENTIFY_FRAME), "off: byte for byte what the client sent");
+        assert_eq!(
+            f,
+            j(IDENTIFY_FRAME),
+            "off: byte for byte what the client sent"
+        );
 
         chain.set_enabled([PLUGIN_ID.to_string()]);
         let mut f = j(IDENTIFY_FRAME);
