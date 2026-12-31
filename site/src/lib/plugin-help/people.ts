@@ -67,6 +67,12 @@ export const PEOPLE: Record<string, Help> = {
     ru: "Маленькие значки в профиле и списке участников говорят, откуда человек в сети: компьютер, телефон, браузер, консоль или VR. `/phoecord platforms` выводит это текстом. С настройкой **{:setting-platforms-messages}** значки видны и после имён в сообщениях.",
     tr: "Profillerdeki ve üye listesindeki küçük simgeler kişinin nereden bağlı olduğunu söyler: bilgisayar, telefon, web, konsol veya VR. `/phoecord platforms` bunu yazıyla verir. **{:setting-platforms-messages}** açıkken mesajlarda adlardan sonra da görünür.",
   },
+  PlatformSpoofer: {
+    group: "people",
+    en: "Shows others another device than yours, for example a phone icon while you are on a PC. It gives Discord false information about your client: use it at your own risk, nothing promises it is safe for your account. **{:setting-platform}** is Phone, Browser or Desktop, and it takes hold at the next connect.",
+    ru: "Показывает другим не то устройство, на котором вы сидите, например значок телефона, пока вы за компьютером. Это передаёт Discord ложные сведения о вашем клиенте: на свой страх и риск, безопасность для аккаунта никто не обещает. **{:setting-platform}**: телефон, браузер или компьютер, действует со следующего подключения.",
+    tr: "Başkalarına bulunduğun cihazdan farklı bir cihaz gösterir, örneğin bilgisayardayken telefon simgesi. Discord'a istemcin hakkında yanlış bilgi verir: kullanımı kendi sorumluluğundadır, hesabın için güvenli olduğunu kimse vaat etmez. **{:setting-platform}** Telefon, Tarayıcı veya Masaüstü olabilir ve bir sonraki bağlantıda geçerli olur.",
+  },
   ReviewDB: {
     group: "people",
     en: "Reviews people wrote about a user in ReviewDB: a section on the profile, **{:review_db-menu}** in their menu, or `/phoecord reviews`. You can read reviews but not write them. The plugin sends the user's ID to `manti.vendicated.dev`.",
