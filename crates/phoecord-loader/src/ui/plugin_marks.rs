@@ -87,6 +87,7 @@ pub const SHIPPED: &[(&str, &str)] = &[
     ("hide_messages", "1.6.25"),
     ("grammar_check", "1.6.25"),
     ("hide_channels", "1.6.25"),
+    ("platform_spoofer", "1.6.26"),
 ];
 
 /// The releases the "New" filter looks back over: the running one and the two before it.
